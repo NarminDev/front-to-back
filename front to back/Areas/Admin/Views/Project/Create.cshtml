@@ -1,0 +1,31 @@
+﻿@model front_to_back.Areas.Admin.Models.Project
+@{
+    ViewData["Title"] = "New Project";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Yeni Layihə Əlavə Et</h6>
+        </div>
+        <div class="card-body">
+            <form asp-area="Admin" asp-controller="Project" asp-action="Create" method="post">
+                
+                <div class="form-group">
+                    <label>Layihənin Adı</label>
+                    <input asp-for="Name" class="form-control" placeholder="Layihə adını daxil edin..." required />
+                </div>
+                
+                <div class="form-group">
+                    <label>Təsviri (Description)</label>
+                    <textarea asp-for="Description" class="form-control" rows="4" placeholder="Layihə haqqında məlumat..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-success">Yadda Saxla</button>
+                <a asp-action="Index" class="btn btn-secondary">Ləğv et və Geriyə qayıt</a>
+                
+            </form>
+        </div>
+    </div>
+</div>
